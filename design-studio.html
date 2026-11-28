@@ -701,9 +701,9 @@ const stage=document.getElementById("gbph3dFrameStage");if(!stage||stage.dataset
 const fallback=document.getElementById("gbph3dFallback");
 const load=async()=>{
 const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
-const scene=new THREE.Scene();scene.background=new THREE.Color("#e8ece5");
+const scene=new THREE.Scene();scene.background=null;
 const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,0,4.7);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;stage.appendChild(renderer.domElement);fallback?.remove();
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;stage.appendChild(renderer.domElement);fallback?.remove();
 scene.add(new THREE.HemisphereLight(0xffffff,0x8c806b,2.1));const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(-3,4,5);scene.add(key);const fill=new THREE.DirectionalLight(0xffdca2,.7);fill.position.set(3,1,2);scene.add(fill);
 const group=new THREE.Group();scene.add(group);const backing=new THREE.Mesh(new THREE.BoxGeometry(3.25,2.5,.16),new THREE.MeshStandardMaterial({color:0x30251d,roughness:.82}));group.add(backing);
 const photoMat=new THREE.MeshBasicMaterial({color:0xf4eee2});const photo=new THREE.Mesh(new THREE.PlaneGeometry(2.72,2.04),photoMat);photo.position.z=.095;group.add(photo);
@@ -932,6 +932,18 @@ const animate=()=>{requestAnimationFrame(animate);group.rotation.x+=(targetX-gro
 @media(max-width:620px){.gbph-frame-preview-center #photoFramePreview{min-height:280px!important;width:100%!important}.gbph-frame-3d-trigger{max-width:100%;justify-content:flex-start}}
 @media(max-width:980px){.gbph-frame-studio{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gbph-frame-center-col{grid-column:1/-1;grid-row:1}.gbph-frame-left-col{grid-column:1;grid-row:2}.gbph-frame-right-col{grid-column:2;grid-row:2}}
 @media(max-width:620px){.gbph-frame-studio{grid-template-columns:1fr;gap:11px}.gbph-frame-center-col,.gbph-frame-left-col,.gbph-frame-right-col{grid-column:1;grid-row:auto}.gbph-frame-col{padding:14px}.gbph-frame-set-grid{gap:7px}}
+
+/* Same-box 3D mode: the 3D model replaces the flat preview in place. */
+#photoFramePanel #photoFramePreview.gbph-is-3d{position:relative!important;border:0!important;background:transparent!important;box-shadow:none!important;overflow:hidden!important;isolation:isolate;}
+#photoFramePanel #photoFramePreview.gbph-is-3d:before,#photoFramePanel #photoFramePreview.gbph-is-3d:after{display:none!important}
+#photoFramePanel #photoFramePreview.gbph-is-3d>img,#photoFramePanel #photoFramePreview.gbph-is-3d>span{visibility:hidden!important}
+#photoFramePanel #gbph3dFrameStage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;overflow:hidden!important;touch-action:none!important;background:transparent!important}
+#photoFramePanel #gbph3dFrameStage canvas{display:block;width:100%!important;height:100%!important;cursor:grab}
+#photoFramePanel .gbph-frame-3d-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px auto 0}
+#photoFramePanel .gbph-frame-3d-controls button{border:1px solid #dfe7df;border-radius:8px;background:#fff;color:#174b3d;padding:8px 12px;font-size:10px;font-weight:800;cursor:pointer}
+#photoFramePanel .gbph-frame-3d-controls button.active{background:#174b3d;color:#fff}
+#photoFramePanel .gbph-frame-3d-zoom{display:flex;align-items:center;gap:10px;width:min(100%,420px);margin:8px auto;color:#345448;font-size:10px}
+#photoFramePanel .gbph-frame-3d-zoom input{flex:1;min-width:0;accent-color:#17634c}
 </style>
 <script>
 /* GBPH Photo Frame Studio v2 — additive frontend upgrade; original frame finishes are retained. */
@@ -959,7 +971,7 @@ const animate=()=>{requestAnimationFrame(animate);group.rotation.x+=(targetX-gro
  const stageWrap=document.createElement('div');stageWrap.className='gbph-frame-preview-center';stageWrap.appendChild(stage);
  const threeButton=document.createElement('button');threeButton.type='button';threeButton.className='gbph-frame-3d-trigger';threeButton.setAttribute('aria-expanded','false');threeButton.innerHTML='<span class="gbph-3d-icon" aria-hidden="true">3D</span><span>Open 3D Preview<small>Rotate and inspect your selected photo frame</small></span><span aria-hidden="true">↗</span>';stageWrap.appendChild(threeButton);
  if(nav)stageWrap.appendChild(nav);
- if(three){three.id='gbphFrame3DPanel';three.classList.add('gbph-frame-3d-panel');three.setAttribute('aria-label','3D preview of your selected photo frame and uploaded photo');stageWrap.appendChild(three)}
+ if(three){three.id='gbphFrame3DPanel';three.classList.add('gbph-frame-3d-panel');three.setAttribute('aria-label','3D preview of your selected photo frame and uploaded photo');const threeStage=$('gbph3dFrameStage'),threeControls=three.querySelector('.gbph-3d-controls'),threeZoom=three.querySelector('.gbph-3d-zoom');if(threeStage){threeStage.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:6;background:transparent;display:none';preview.appendChild(threeStage)}if(threeControls){threeControls.classList.add('gbph-frame-3d-controls');stageWrap.appendChild(threeControls)}if(threeZoom){threeZoom.classList.add('gbph-frame-3d-zoom');stageWrap.appendChild(threeZoom)}}
  center.appendChild(stageWrap);
  right.appendChild(sizeLabel);
  const custom=$('frameCustomSize');if(custom)right.appendChild(custom);
@@ -988,7 +1000,7 @@ const animate=()=>{requestAnimationFrame(animate);group.rotation.x+=(targetX-gro
  ['gbphFrameText','gbphFrameDate','gbphFrameQuote','gbphFrameFont','gbphFrameTextColor','gbphFrameTextSize'].forEach(id=>$(id).addEventListener('input',syncText));
  [size,quantity,$('gbphFrameMaterial')].forEach(el=>el.addEventListener('change',refreshPrice));quantity.addEventListener('input',refreshPrice);
  $('gbphFrameFinish').addEventListener('change',e=>{const idx=[...document.querySelectorAll('[data-frame-index]')].find(b=>(b.textContent||'').trim().toLowerCase()===e.target.value.toLowerCase());if(idx)idx.click();else{const names=['Classic Walnut','Dark Mahogany','Black Gallery','White Gallery','Antique Gold','Silver Bevel','Rustic Oak','Carved Royal','Champagne Luxe','Brushed Bronze','Sage Natural','Navy Classic','Rose Gold','Vintage Distressed','Minimal Maple'];const i=names.indexOf(e.target.value);const navButton=i>=0?document.querySelector(i===0?'#previousFrame':'#nextFrame'):null;const name=$('frameDesignName');if(name)name.textContent=e.target.value;}style.value=e.target.value});
- threeButton.addEventListener('click',()=>{const isOpen=three?.classList.toggle('open')||false;threeButton.setAttribute('aria-expanded',String(isOpen));threeButton.innerHTML=isOpen?'<span class="gbph-3d-icon" aria-hidden="true">3D</span><span>Close 3D Preview<small>Return to the large photo preview</small></span><span aria-hidden="true">↑</span>':'<span class="gbph-3d-icon" aria-hidden="true">3D</span><span>Open 3D Preview<small>Rotate and inspect your selected photo frame</small></span><span aria-hidden="true">↗</span>';if(isOpen)three?.scrollIntoView({behavior:'smooth',block:'center'})});
+ threeButton.addEventListener('click',()=>{const isOpen=preview.classList.toggle('gbph-is-3d');const threeStage=$('gbph3dFrameStage');if(threeStage)threeStage.style.display=isOpen?'block':'none';threeButton.setAttribute('aria-expanded',String(isOpen));threeButton.innerHTML=isOpen?'<span class="gbph-3d-icon" aria-hidden="true">2D</span><span>Back to Photo View<small>Return to your normal frame preview</small></span><span aria-hidden="true">↩</span>':'<span class="gbph-3d-icon" aria-hidden="true">3D</span><span>View in 3D<small>See this same frame and photo in 3D</small></span><span aria-hidden="true">↗</span>';});
  form.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();if(modeValue==='single'&&!photoImg.src&&!$('framePhotoFile').files?.[0]){alert('Please upload your photo first.');return}if(modeValue==='set'&&setPhotos.some(p=>!p)){alert('Please upload all 4 photos for your frame set.');return}
  let frameSize=size.value;if(frameSize==='Custom size'){const w=Number($('frameWidth').value),h=Number($('frameHeight').value);if(!(w>0&&h>0)){alert('Please enter a valid custom size.');return}frameSize='Custom: '+w+' × '+h+' '+$('frameUnit').value}
  const cart=JSON.parse(localStorage.getItem('gbph_cart')||'[]'),count=modeValue==='set'?4:1,photoList=modeValue==='set'?setPhotos:[{name:$('framePhotoFile').files?.[0]?.name||'Uploaded photo',data:photoImg.src}];
