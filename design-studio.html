@@ -999,4 +999,56 @@ const animate=()=>{requestAnimationFrame(animate);group.rotation.x+=(targetX-gro
  refreshPrice();syncText();
 })();
 </script>
+
+<style id="gbph-frameflow-layout">
+/* FrameFlow-inspired Photo Frame Studio layout; existing controls, prices and handlers stay intact. */
+#photoFramePanel{max-width:1440px;margin:20px auto 70px;padding:0 18px}
+#photoFramePanel>.studio-help{max-width:900px;margin:0 auto 18px}
+#photoFramePanel .gbph-frame-studio{grid-template-columns:minmax(220px,.78fr) minmax(420px,1.8fr) minmax(245px,.86fr);gap:14px;align-items:stretch;margin:18px 0}
+#photoFramePanel .gbph-frame-col{border:1px solid #e8e9e1;border-radius:15px;padding:16px;background:#fff;box-shadow:0 8px 26px #173d300c;min-width:0}
+#photoFramePanel .gbph-frame-col h3{font:600 19px 'Playfair Display',Georgia,serif;color:#153f34;letter-spacing:-.015em}
+#photoFramePanel .gbph-frame-col .gbph-hint{font-size:10px;line-height:1.65;color:#7a877f}
+#photoFramePanel .gbph-frame-left-col{background:#fff;border-radius:15px}
+#photoFramePanel .gbph-frame-left-col>h3:before{content:"▣";display:inline-grid;place-items:center;width:27px;height:27px;margin-right:8px;border-radius:7px;background:#f4efe2;color:#a77b35;font:700 15px Arial}
+#photoFramePanel .gbph-frame-center-col{padding:18px;background:#fff}
+#photoFramePanel .gbph-frame-center-col>h3{font-size:23px}
+#photoFramePanel .gbph-frame-preview-center{gap:10px;width:100%}
+#photoFramePanel .gbph-frame-preview-center .frame-preview-stage{width:100%;padding:0;border-radius:12px;background:linear-gradient(145deg,#eeeae2,#dedbd2);overflow:hidden}
+#photoFramePanel .gbph-frame-preview-center #photoFramePreview{width:100%!important;max-width:100%!important;min-height:clamp(360px,39vw,540px)!important;aspect-ratio:4/3;border-radius:1px}
+#photoFramePanel .gbph-frame-preview-center .photo-adjust-tools{max-width:620px;margin:10px auto 2px}
+#photoFramePanel .gbph-frame-3d-trigger{max-width:100%;width:auto;min-height:48px;align-self:center;justify-content:center;border-radius:10px;padding:9px 18px;margin:2px auto 0;background:#fff;color:#174b3d;border:1px solid #b18a4d;box-shadow:0 3px 12px #183d3010}
+#photoFramePanel .gbph-frame-3d-trigger small{color:#748178}
+#photoFramePanel .gbph-3d-icon{width:34px;height:34px;flex-basis:34px;background:#174b3d;color:#f3d99d;border-color:#b18a4d}
+#photoFramePanel .gbph-frame-3d-panel{max-width:100%;margin-top:5px}
+#photoFramePanel .gbph-frame-right-col{background:#fff}
+#photoFramePanel .gbph-frame-right-col>h3{font-size:21px}
+#photoFramePanel .gbph-frame-right-col label{font-size:10px;color:#294a3d}
+#photoFramePanel .gbph-frame-right-col input:not([type=range]):not([type=file]),#photoFramePanel .gbph-frame-right-col select,#photoFramePanel .gbph-frame-right-col textarea{padding:10px;border-radius:8px}
+#photoFramePanel .gbph-frame-price{background:#f8f5eb;border-color:#e9dfc5;padding:13px;border-radius:10px}
+#photoFramePanel .gbph-frame-price strong{font-size:23px}
+#photoFramePanel .gbph-frame-order-btn{background:#075238;border-radius:9px}
+#photoFramePanel .gbph-frame-order-btn:hover{background:#063f2c}
+#photoFramePanel .frame-nav-controls{width:100%;margin:12px 0 0}
+#photoFramePanel .frame-choice-row{justify-content:flex-start;gap:9px;padding:8px 1px 12px}
+#photoFramePanel .frame-choice{min-width:70px;border-radius:9px;padding:10px 12px;background:#fff}
+#photoFramePanel .frame-choice.active{background:#174b3d;color:#fff;border-color:#174b3d}
+#photoFramePanel .gbph-frame-set-grid{gap:8px}
+#photoFramePanel .gbph-frame-set-slot{border-radius:9px}
+@media(max-width:1120px){
+ #photoFramePanel .gbph-frame-studio{grid-template-columns:minmax(190px,.72fr) minmax(360px,1.4fr)}
+ #photoFramePanel .gbph-frame-center-col{grid-column:2;grid-row:1}
+ #photoFramePanel .gbph-frame-left-col{grid-column:1;grid-row:1}
+ #photoFramePanel .gbph-frame-right-col{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+ #photoFramePanel .gbph-frame-right-col>h3,#photoFramePanel .gbph-frame-right-col>.gbph-hint{grid-column:1/-1}
+}
+@media(max-width:760px){
+ #photoFramePanel{padding:0 12px}
+ #photoFramePanel .gbph-frame-studio{grid-template-columns:1fr;gap:11px}
+ #photoFramePanel .gbph-frame-center-col{grid-column:1;grid-row:1}
+ #photoFramePanel .gbph-frame-left-col{grid-column:1;grid-row:2}
+ #photoFramePanel .gbph-frame-right-col{grid-column:1;grid-row:3;display:block}
+ #photoFramePanel .gbph-frame-preview-center #photoFramePreview{min-height:clamp(260px,75vw,420px)!important}
+ #photoFramePanel .gbph-frame-col{padding:14px}
+}
+</style>
 </body></html>
