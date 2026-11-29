@@ -1212,6 +1212,17 @@ const animate=()=>{requestAnimationFrame(animate);group.rotation.x+=(targetX-gro
  body.studio-frame-fixed #photoFramePanel .gbph-frame-set-slot{padding:4px!important}
  body.studio-frame-fixed #photoFramePanel .gbph-frame-set-count{font-size:9px!important;margin:1px 0!important}
  body.studio-frame-fixed #photoFramePanel .gbph-frame-order-btn{padding:8px!important;font-size:11px!important}
+
+ /* Give the actual artwork preview most of the studio width and height. */
+ body.studio-frame-fixed #photoFramePanel .gbph-frame-studio{grid-template-columns:minmax(185px,.68fr) minmax(480px,2.05fr) minmax(215px,.76fr)!important;gap:8px!important}
+ body.studio-frame-fixed #photoFramePanel .gbph-frame-center-col{padding:5px!important}
+ body.studio-frame-fixed #photoFramePanel .gbph-frame-preview-center{width:100%!important;gap:5px!important}
+ body.studio-frame-fixed #photoFramePanel .gbph-frame-preview-center .frame-preview-stage{width:100%!important;min-height:0!important;flex:1 1 0!important;padding:8px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+ body.studio-frame-fixed #photoFramePanel .gbph-frame-preview-center #photoFramePreview{width:auto!important;height:100%!important;max-width:100%!important;max-height:100%!important;min-height:0!important;aspect-ratio:var(--gbph-frame-ratio,4/5)!important;flex:0 1 auto!important}
+ body.studio-frame-fixed #photoFramePanel #gbph3dFrameStage{width:100%!important;height:100%!important;min-height:0!important;border-radius:8px!important}
+ body.studio-frame-fixed #photoFramePanel .gbph-frame-3d-trigger{align-self:center!important;width:min(100%,560px)!important}
+ body.studio-frame-fixed #photoFramePanel .gbph-frame-preview-center .frame-nav-controls{margin:0 auto!important}
+
  body.studio-frame-fixed #photoFramePanel .gbph-frame-hidden-old{display:none!important}
  body.studio-frame-fixed #photoFramePanel .upload-print-tip,body.studio-frame-fixed #photoFramePanel>.studio-actions,body.studio-frame-fixed #photoFramePanel .studio-status{display:none!important}
 }
