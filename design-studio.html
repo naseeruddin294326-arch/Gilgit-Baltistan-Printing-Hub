@@ -477,8 +477,57 @@ main,.studio-main,.wall-art-panel,.wall-art-layout,.wall-art-box,.wall-art-galle
 @media(max-width:680px){.studio-hero-premium{grid-template-columns:1fr;padding:31px 23px;min-height:0}.studio-hero-art{min-height:230px;margin-top:5px}.studio-art-sheet{width:170px;height:205px}.studio-sheet-front strong{font-size:25px}.studio-hero-proof{margin-top:25px}.studio-hero-proof span{font-size:9px}.studio-service-grid{grid-template-columns:1fr}.studio-service-card{min-height:0;padding:20px}.studio-service-card strong{font-size:18px}}
 @media(max-width:420px){.studio-hero-premium h1{font-size:41px}.studio-hero-note{width:100%}.studio-hero-proof{gap:10px 15px}.studio-art-stamp{right:2%}}
 .studio-page-mode .studio-hero-premium{display:none!important}
-</style></head><body>
+</style>
+<style id="gbph-stitch-studio-refresh">
+:root{--stitch-green:#064e3b;--stitch-deep:#022c22;--stitch-gold:#c6a15b;--stitch-ink:#14231d;--stitch-muted:#68766f;--stitch-paper:#f8faf8;--stitch-line:#e3eae5}
+body{background:var(--stitch-paper);color:var(--stitch-ink)}
+body>header{background:#fff!important;border-bottom:1px solid var(--stitch-line)!important;box-shadow:0 4px 18px #123d300b!important}
+body>header .brand strong,body>header .brand span{color:var(--stitch-green)!important}
+body>header .nav a{font-weight:700}body>header .nav a[aria-current=page],body>header .nav a:hover{color:var(--stitch-green)!important}
+body>header .pill{background:var(--stitch-green)!important;border-color:var(--stitch-green)!important}
+.studio{max-width:1320px;padding-top:24px}
+.studio-hero-premium{border-radius:18px;background:linear-gradient(112deg,var(--stitch-deep) 0%,var(--stitch-green) 62%,#8d7041 100%);box-shadow:0 18px 44px #064e3b20}
+.stitch-district-ribbon{background:var(--stitch-deep);color:#fff;padding:9px 18px;overflow-x:auto;white-space:nowrap}
+.stitch-district-ribbon .inner{max-width:1320px;margin:auto;display:flex;align-items:center;gap:12px;font-size:10px;font-weight:800;letter-spacing:.04em}
+.stitch-district-ribbon .district-badge{background:#164f3f;color:#f5dca8;border:1px solid #c6a15b66;border-radius:6px;padding:5px 9px}
+.stitch-district-ribbon .district-list{color:#e6eee9;opacity:.9;word-spacing:7px}
+.stitch-overview-tools{margin:18px 0 20px;padding:14px;background:#fff;border:1px solid var(--stitch-line);border-radius:14px;box-shadow:0 7px 22px #123d3008}
+.stitch-search-wrap{position:relative}.stitch-search-wrap .search-mark{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--stitch-gold)}
+#studio-category-search{width:100%;border:0;outline:0;background:#f3f6f3;border-radius:10px;padding:13px 15px 13px 43px;font:500 13px 'DM Sans',Arial;color:var(--stitch-green)}
+#studio-category-search:focus{box-shadow:0 0 0 2px #c6a15b66}
+.stitch-trending{display:flex;align-items:center;gap:7px;overflow-x:auto;white-space:nowrap;padding-top:10px}
+.stitch-trending strong{font-size:9px;color:var(--stitch-muted);letter-spacing:.1em;text-transform:uppercase;margin-right:3px}
+.stitch-trending button{border:0;border-radius:7px;background:#edf3ef;color:#355448;padding:6px 11px;font-size:10px;font-weight:800;cursor:pointer}
+.stitch-trending button:first-of-type{background:#f8edda;color:#795a20}
+.stitch-section-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:18px 0 5px}
+.stitch-section-heading h2{margin:0;color:var(--stitch-green);font:600 clamp(21px,2.4vw,29px) 'Playfair Display',Georgia,serif}
+.stitch-section-heading p{margin:5px 0 0;color:var(--stitch-muted);font-size:11px;line-height:1.6}
+.stitch-section-heading .count{font-size:10px;font-weight:800;color:#86652e;white-space:nowrap}
+.studio-service-grid{gap:15px;margin-top:15px}
+.studio-service-card{position:relative;min-height:220px;border:1px solid var(--stitch-line);border-radius:15px;padding:19px;background:#fff;box-shadow:0 7px 22px #0b352d0a;transition:transform .2s,border-color .2s,box-shadow .2s}
+.studio-service-card:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--stitch-green),var(--stitch-gold));opacity:0;transition:opacity .2s}
+.studio-service-card:hover{transform:translateY(-4px);border-color:#c6a15b;box-shadow:0 15px 32px #0b352d16}.studio-service-card:hover:before{opacity:1}
+.studio-service-card .service-icon{width:47px;height:47px;display:grid;place-items:center;border-radius:12px;background:#eef4f0;font-size:24px;margin-bottom:12px}
+.studio-service-card strong{font:600 17px/1.3 'Playfair Display',Georgia,serif;color:var(--stitch-green)}
+.studio-service-card>span:not(.service-icon){color:#977333}.studio-service-card small{font-size:11px;color:#6d7b73;line-height:1.7}
+.studio-service-card b{color:var(--stitch-green);border-top:1px solid #edf1ed;padding-top:12px}
+.studio-service-card[hidden]{display:none!important}
+#openAllDesigns{border-color:#c6a15b!important;background:#fffaf0!important;box-shadow:0 7px 22px #0b352d09}
+.stitch-live-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:25px 0 12px;padding:18px 20px;border-radius:14px;background:#fff;border:1px solid var(--stitch-line)}
+.stitch-live-heading .eyebrow{display:block;color:#9a7739;font-size:9px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;margin-bottom:5px}
+.stitch-live-heading h2{margin:0;color:var(--stitch-green);font:600 clamp(22px,2.5vw,30px) 'Playfair Display',Georgia,serif}
+.stitch-live-heading p{margin:5px 0 0;color:var(--stitch-muted);font-size:11px}
+.studio-panel,.upload-print-panel,.wall-art-box,.gbph-frame-col{border-color:var(--stitch-line)!important;box-shadow:0 8px 26px #123d3009!important}
+.studio-panel h2,.upload-print-panel h2,.wall-art-box h3,.gbph-frame-col h3{color:var(--stitch-green)!important}
+.btn.gold,.studio-hero-cta{background:var(--stitch-gold)!important;color:#173b2e!important}
+input:focus,select:focus,textarea:focus{outline-color:#c6a15b!important}
+@media(max-width:950px){.studio-hero-premium{padding:34px 28px}.stitch-live-heading{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){.studio{padding:16px 13px 55px}.studio-hero-premium{padding:28px 21px;min-height:0}.studio-hero-art{min-height:220px}.stitch-overview-tools{padding:11px}.studio-service-grid{gap:10px}.studio-service-card{padding:16px}.stitch-section-heading{align-items:flex-start;flex-direction:column}.stitch-live-heading{padding:15px}}
+.studio-page-mode .stitch-district-ribbon,.studio-page-mode .stitch-overview-tools,.studio-page-mode .stitch-section-heading,.studio-page-mode #openAllDesigns{display:none!important}
+</style>
+</head><body>
 <header><a class="brand" href="index.html"><div class="logo">🏔️</div><div><strong>Gilgit Baltistan</strong><span>Printing Hub</span><small>Print Your Ideas, Celebrate Life</small></div></a><button class="menu" id="menu" aria-label="Open navigation">☰</button><nav class="nav" id="nav"><a data-nav href="index.html">Home</a><a data-nav href="cards.html">Cards</a><a data-nav href="design-studio.html">Design Studio</a><a data-nav href="about.html">About</a><a data-nav href="contact.html">Contact</a></nav><a class="pill" href="cart.html">Cart (<span data-cart-count>0</span>)</a></header>
+<div class="stitch-district-ribbon"><div class="inner"><span class="district-badge">✦ SERVING ALL 10 GB DISTRICTS</span><span class="district-list">Gilgit · Skardu · Hunza · Diamer · Ghizer · Nagar · Astore · Kharmang · Shigar · Ghanche</span></div></div>
 <main class="studio">
 <section class="studio-hero studio-hero-premium">
  <div class="studio-hero-copy">
@@ -495,6 +544,7 @@ main,.studio-main,.wall-art-panel,.wall-art-layout,.wall-art-box,.wall-art-galle
   <div class="studio-art-stamp">✦<small>CREATE</small></div>
  </div>
 </section>
+<section class="stitch-overview-tools" aria-label="Search Design Studio categories"><div class="stitch-search-wrap"><span class="search-mark" aria-hidden="true">⌕</span><input id="studio-category-search" type="search" placeholder="Search the studio: Wedding Cards, Photo Frames, Wall Art, PVC..." autocomplete="off"></div><div class="stitch-trending"><strong>Popular:</strong><button type="button" data-studio-search="Wedding">Wedding</button><button type="button" data-studio-search="Photo Frame">Photo Frames</button><button type="button" data-studio-search="Urdu">Urdu Shayari</button><button type="button" data-studio-search="Student">Student ID</button><button type="button" data-studio-search="Sports">Sports Art</button><button type="button" data-studio-search="">Show all</button></div></section><div class="stitch-section-heading"><div><h2>Explore the Design Studio</h2><p>Choose one of the eight creative departments and open its dedicated workspace.</p></div><span class="count" id="studio-category-count">8 creative departments</span></div>
 <div class="studio-mode-switch" style="margin-top:18px"><a id="openAllDesigns" href="design-collection.html" style="display:flex;flex:1;min-width:220px;align-items:center;gap:14px;padding:16px 18px;border:1px solid #b18a4d;border-radius:13px;background:#fffaf0;color:#234337;text-decoration:none;font:700 13px 'DM Sans',Arial"><span style="font-size:25px">▦</span><span>Explore all designs<small style="display:block;margin-top:4px;color:#78847b;font-size:11px;font-weight:500">Browse 50+ cards, banners, frames, wall art and more</small></span><span style="margin-left:auto;font-size:18px">↗</span></a></div>
 <div class="studio-service-grid" id="studioServiceGrid" aria-label="Design Studio services">
 <a class="studio-service-card" href="design-studio.html?studio=create"><span class="service-icon">✏️</span><strong>Create a design</strong><span>Design it yourself</span><small>Choose a card type, enter text, colours and background, and preview it live.</small><b>Open workspace ↗</b></a>
@@ -561,7 +611,8 @@ main,.studio-main,.wall-art-panel,.wall-art-layout,.wall-art-box,.wall-art-galle
  <div class="gbph-3d-controls"><button type="button" id="gbph3dFront" class="active">Front view</button><button type="button" id="gbph3dSide">Side view</button><button type="button" id="gbph3dReset">Reset rotation</button></div>
  <label class="gbph-3d-zoom">Zoom <input id="gbph3dZoom" type="range" min="3.2" max="7.5" step=".1" value="4.7"><span id="gbph3dZoomValue">4.7×</span></label>
 </section>
-<p class="upload-print-tip">Your photo and frame choices will be saved in this browser's demo cart only. Secure upload and order sending will be connected with the backend later.</p><div class="studio-actions"><button class="btn gold" type="submit">Add photo frame to cart →</button></div><p class="studio-status" id="photoFrameStatus" role="status"></p></form></section><div class="studio-layout" id="createDesignWorkspace">
+<p class="upload-print-tip">Your photo and frame choices will be saved in this browser's demo cart only. Secure upload and order sending will be connected with the backend later.</p><div class="studio-actions"><button class="btn gold" type="submit">Add photo frame to cart →</button></div><p class="studio-status" id="photoFrameStatus" role="status"></p></form></section><section class="stitch-live-heading"><div><span class="eyebrow">Create · Personalise · Preview</span><h2>Live Design Workspace</h2><p>Make your design and see your changes before preparing a print request.</p></div></section>
+<div class="studio-layout" id="createDesignWorkspace">
 <section class="studio-panel"><h2>Build your design</h2><p class="studio-help">Start by choosing what you want to create.</p>
 <label class="wide" style="font-size:12px;font-weight:800;color:#375448">Sab se pehle batayein, aap kis qisam ka card/design banana chahte hain?
 <select id="designCategory" style="margin-top:8px;width:100%;padding:13px;border:1px solid #dfe7df;border-radius:10px;background:#fff;font:14px 'DM Sans',Arial;color:#234337">
@@ -1228,4 +1279,5 @@ const animate=()=>{requestAnimationFrame(animate);group.rotation.x+=(targetX-gro
 }
 </style>
 
+<script id="gbph-stitch-category-search">(()=>{const input=document.getElementById('studio-category-search');if(!input)return;const cards=[...document.querySelectorAll('#studioServiceGrid .studio-service-card')],count=document.getElementById('studio-category-count');const run=q=>{const term=(q||'').trim().toLowerCase();let shown=0;cards.forEach(card=>{const match=!term||card.textContent.toLowerCase().includes(term);card.hidden=!match;if(match)shown++;});if(count)count.textContent=shown+' '+(shown===1?'matching department':'matching departments');};input.addEventListener('input',()=>run(input.value));document.querySelectorAll('[data-studio-search]').forEach(btn=>btn.addEventListener('click',()=>{input.value=btn.dataset.studioSearch||'';run(input.value);}));})();</script>
 </body></html>
