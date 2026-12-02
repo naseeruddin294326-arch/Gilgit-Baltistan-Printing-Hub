@@ -525,9 +525,77 @@ input:focus,select:focus,textarea:focus{outline-color:#c6a15b!important}
 @media(max-width:600px){.studio{padding:16px 13px 55px}.studio-hero-premium{padding:28px 21px;min-height:0}.studio-hero-art{min-height:220px}.stitch-overview-tools{padding:11px}.studio-service-grid{gap:10px}.studio-service-card{padding:16px}.stitch-section-heading{align-items:flex-start;flex-direction:column}.stitch-live-heading{padding:15px}}
 .studio-page-mode .stitch-district-ribbon,.studio-page-mode .stitch-overview-tools,.studio-page-mode .stitch-section-heading,.studio-page-mode #openAllDesigns{display:none!important}
 </style>
+<style id="gbph-stitch-full-layout">
+:root{--stitch-deep:#103c32;--stitch-green:#17634c;--stitch-gold:#b18a4d;--stitch-line:#e4eae3;--stitch-muted:#748178}
+.stitch-studio-toolbar{position:sticky;top:0;z-index:45;background:#fffdf9;border-bottom:1px solid #e8ece6;box-shadow:0 6px 20px #173d2d0b}
+.stitch-toolbar-inner{max-width:1320px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.stitch-toolbar-brand{display:flex;align-items:center;gap:11px;color:var(--stitch-deep)}
+.stitch-toolbar-mark{width:37px;height:37px;border-radius:11px;background:var(--stitch-deep);color:#f3d89e;display:grid;place-items:center;font-size:19px}
+.stitch-toolbar-brand strong{display:block;font-size:11px;letter-spacing:.13em}.stitch-toolbar-brand small{display:block;margin-top:3px;color:var(--stitch-muted);font-size:10px}
+.stitch-toolbar-controls{display:flex;align-items:center;gap:10px}.stitch-toolbar-controls label{font-size:9px;font-weight:900;letter-spacing:.12em;color:#8b754e}
+#studioDistrictSelect{min-width:125px;border:1px solid #dfe7df;border-radius:9px;padding:9px 11px;background:#fff;color:#25493b;font:600 11px 'DM Sans',Arial}
+.stitch-district-status{font-size:10px;color:#78847b}
+.stitch-queue-button{display:flex;align-items:center;gap:8px;border:0;border-radius:9px;background:var(--stitch-deep);color:#fff;padding:10px 14px;font:700 11px 'DM Sans',Arial;cursor:pointer}
+.stitch-queue-button span{min-width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#f1dba8;color:#284638;font-size:10px}.stitch-queue-button b{color:#e8c987}
+.stitch-featured-presets{margin:22px 0 24px}.stitch-presets-heading,.stitch-directory-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:12px}
+.stitch-eyebrow{display:block;color:#9a7739;font-size:9px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.stitch-presets-heading h2,.stitch-directory-heading h2{margin:5px 0 0;color:var(--stitch-green);font:600 23px 'Playfair Display',Georgia,serif}
+.stitch-presets-heading p,.stitch-directory-heading p{margin:5px 0 0;color:var(--stitch-muted);font-size:11px}
+.stitch-presets-note{font-size:9px;font-weight:900;letter-spacing:.12em;color:#92713d}
+.stitch-preset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.stitch-preset-card{min-height:130px;display:flex;align-items:center;gap:13px;padding:13px;border:1px solid var(--stitch-line);border-radius:14px;background:#fff;color:inherit;text-decoration:none;box-shadow:0 7px 22px #143c3008;transition:.2s}
+.stitch-preset-card:hover{transform:translateY(-3px);border-color:#c8aa73;box-shadow:0 12px 28px #143c3014}
+.preset-art{flex:0 0 94px;height:102px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;position:relative;overflow:hidden;border:5px double #d0ad67;background:linear-gradient(145deg,#fff5df,#ead4a6);color:#725022}
+.preset-art:before{content:"";position:absolute;inset:5px;border:1px solid currentColor;opacity:.35}.preset-art i{font:700 21px Georgia,serif}.preset-art b{font-size:8px;letter-spacing:.18em}
+.preset-business .preset-art{background:linear-gradient(145deg,#164c3e,#0d3029);color:#f2d89e;border:1px solid #b18a4d}.preset-business .preset-art i{font:700 31px Georgia,serif}
+.preset-cherry .preset-art{background:linear-gradient(145deg,#f9e3e7,#f3d2c9);color:#874f5b;border-color:#c28a82}.preset-cherry .preset-art i{font-size:32px}
+.preset-copy{min-width:0;display:flex;flex-direction:column;gap:5px}.preset-copy small{font-size:8px;letter-spacing:.1em;color:#9a7739;font-weight:900}.preset-copy strong{font:600 15px/1.3 'Playfair Display',Georgia,serif;color:#174b3d}.preset-copy em{font-style:normal;font-size:10px;color:#748178}
+.studio-service-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+.studio-service-card{min-height:210px}
+.stitch-print-directory{margin:20px 0 26px;padding:19px 20px;border:1px solid var(--stitch-line);border-radius:15px;background:#fbfcf9}
+.stitch-directory-all{color:var(--stitch-green);font-size:10px;font-weight:900;text-decoration:none;white-space:nowrap}
+.stitch-directory-chips{display:flex;gap:8px;flex-wrap:wrap}
+.stitch-directory-chips a{display:flex;align-items:center;gap:11px;padding:10px 13px;border:1px solid #e1e8e0;border-radius:9px;background:#fff;color:#345448;font-size:10px;font-weight:800;text-decoration:none;transition:.18s}
+.stitch-directory-chips a:hover{border-color:#b18a4d;background:#fffaf0}.stitch-directory-chips span{color:#a17b3d}
+.stitch-live-heading{align-items:center}.stitch-workspace-live{font-size:9px;letter-spacing:.12em;color:#24704d;background:#edf6ef;padding:8px 10px;border-radius:20px;font-weight:900;white-space:nowrap}
+.studio-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(220px,.72fr);gap:14px}
+.studio-layout>.studio-panel{min-width:0}
+.studio-preview-wrap{top:86px}
+.studio-specs-panel{position:sticky;top:86px;padding:20px}
+.studio-specs-top{display:flex;align-items:center;justify-content:space-between}.studio-specs-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#f7f0e2;color:#98713a}
+.studio-specs-panel h2{margin:12px 0 4px;font:600 23px 'Playfair Display',Georgia,serif;color:var(--stitch-green)}
+.studio-spec-row{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-bottom:1px solid #edf0eb}.studio-spec-row span{font-size:9px;color:#89948c;text-transform:uppercase;letter-spacing:.09em;font-weight:800}.studio-spec-row strong{font-size:12px;color:#25483b;overflow-wrap:anywhere}
+.studio-spec-divider{height:1px;background:#e8ece6;margin:13px 0}.studio-specs-panel h3{margin:0 0 12px;font:600 17px 'Playfair Display',Georgia,serif;color:var(--stitch-green)}
+.studio-spec-steps{list-style:none;padding:0;margin:0;display:grid;gap:12px}.studio-spec-steps li{display:flex;gap:9px;align-items:flex-start;font-size:10px;line-height:1.55;color:#66746b}.studio-spec-steps b{flex:0 0 24px;height:24px;border-radius:8px;background:#edf4ee;color:#17634c;display:grid;place-items:center;font-size:9px}.studio-spec-foot{margin:15px 0 0;padding:11px;border-radius:9px;background:#f8f5ed;color:#80663a;font-size:9px;line-height:1.6}
+.studio-workspace-tabs{display:none}
+.stitch-queue-drawer{display:none;position:fixed;inset:0;z-index:1000;align-items:stretch;justify-content:flex-end}
+.stitch-queue-drawer.open{display:flex}.stitch-queue-backdrop{position:absolute;inset:0;border:0;background:#071e18a8;cursor:pointer}
+.stitch-queue-sheet{position:relative;z-index:1;width:min(440px,100%);height:100%;padding:25px;display:flex;flex-direction:column;background:#fffdf9;box-shadow:-20px 0 60px #061b1530;animation:queueSlideIn .22s ease-out}
+@keyframes queueSlideIn{from{transform:translateX(22px);opacity:.7}to{transform:translateX(0);opacity:1}}
+.stitch-queue-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding-bottom:18px;border-bottom:1px solid #e8ece6}
+.stitch-queue-head h2{margin:6px 0 5px;color:var(--stitch-green);font:600 25px 'Playfair Display',Georgia,serif}.stitch-queue-head p{margin:0;color:#77847b;font-size:11px}
+#studioQueueClose{width:34px;height:34px;border:1px solid #e1e7df;border-radius:50%;background:#fff;color:#315244;font-size:22px;cursor:pointer}
+.stitch-queue-items{flex:1;overflow:auto;padding:15px 0}.stitch-queue-empty{padding:22px;border:1px dashed #d8e1d7;border-radius:12px;color:#7a877d;text-align:center;font-size:11px;line-height:1.7}
+.stitch-queue-item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #edf0eb}.stitch-queue-item strong{display:block;color:#284b3d;font-size:11px}.stitch-queue-item small{display:block;margin-top:4px;color:#859087;font-size:9px}.stitch-queue-item b{color:#8a6a36;font-size:10px;white-space:nowrap}
+.stitch-queue-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px;border-top:1px solid #e8ece6;font-size:10px;color:#77847b}.stitch-queue-footer a{padding:10px 13px;border-radius:8px;background:var(--stitch-deep);color:#fff;text-decoration:none;font-weight:800}
+@media(max-width:1050px){.studio-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.studio-specs-panel{position:static;grid-column:1/-1}.studio-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.stitch-toolbar-inner{align-items:flex-start;flex-direction:column;padding:10px 15px;gap:9px}.stitch-toolbar-controls{width:100%;flex-wrap:wrap;gap:7px}.stitch-toolbar-controls label{display:none}#studioDistrictSelect{flex:1;min-width:110px}.stitch-district-status{font-size:9px}.stitch-preset-grid{grid-template-columns:1fr}.stitch-preset-card{min-height:106px}.preset-art{height:84px;flex-basis:82px}.stitch-presets-heading,.stitch-directory-heading{align-items:flex-start;flex-direction:column}.studio-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-workspace-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:10px 0}.studio-workspace-tabs button{border:1px solid #e0e8df;border-radius:8px;padding:10px 4px;background:#fff;color:#5d7065;font-size:9px;font-weight:900}.studio-workspace-tabs button.active{background:#174b3d;border-color:#174b3d;color:#fff}.studio-layout{display:grid;grid-template-columns:1fr;gap:12px}.studio-layout .studio-preview-wrap{grid-row:auto}.studio-layout[data-mobile-view="customize"] .studio-preview-wrap,.studio-layout[data-mobile-view="customize"] .studio-specs-panel{display:none}.studio-layout[data-mobile-view="preview"]>section:first-child,.studio-layout[data-mobile-view="preview"] .studio-specs-panel{display:none}.studio-layout[data-mobile-view="specs"]>section:first-child,.studio-layout[data-mobile-view="specs"] .studio-preview-wrap{display:none}.studio-specs-panel{grid-column:auto}.stitch-print-directory{padding:15px}.stitch-directory-chips{display:grid;grid-template-columns:1fr 1fr}.stitch-directory-chips a{justify-content:space-between}.stitch-queue-sheet{padding:20px}}
+@media(max-width:480px){.studio-service-grid{grid-template-columns:1fr}.studio-service-card{min-height:0}.stitch-toolbar-brand small{font-size:9px}.stitch-queue-button{padding:9px 11px}.stitch-directory-chips{grid-template-columns:1fr}.stitch-live-heading{margin-top:18px}}
+</style>
 </head><body>
 <header><a class="brand" href="index.html"><div class="logo">🏔️</div><div><strong>Gilgit Baltistan</strong><span>Printing Hub</span><small>Print Your Ideas, Celebrate Life</small></div></a><button class="menu" id="menu" aria-label="Open navigation">☰</button><nav class="nav" id="nav"><a data-nav href="index.html">Home</a><a data-nav href="cards.html">Cards</a><a data-nav href="design-studio.html">Design Studio</a><a data-nav href="about.html">About</a><a data-nav href="contact.html">Contact</a></nav><a class="pill" href="cart.html">Cart (<span data-cart-count>0</span>)</a></header>
 <div class="stitch-district-ribbon"><div class="inner"><span class="district-badge">✦ SERVING ALL 10 GB DISTRICTS</span><span class="district-list">Gilgit · Skardu · Hunza · Diamer · Ghizer · Nagar · Astore · Kharmang · Shigar · Ghanche</span></div></div>
+<div class="stitch-studio-toolbar">
+ <div class="stitch-toolbar-inner">
+  <div class="stitch-toolbar-brand"><span class="stitch-toolbar-mark">✦</span><div><strong>GB PRINTING STUDIO</strong><small>One creative space for all your print ideas</small></div></div>
+  <div class="stitch-toolbar-controls">
+   <label for="studioDistrictSelect">YOUR DISTRICT</label>
+   <select id="studioDistrictSelect" aria-label="Choose your district"><option>Gilgit</option><option>Skardu</option><option>Hunza</option><option>Diamer</option><option>Ghizer</option><option>Nagar</option><option>Astore</option><option>Kharmang</option><option>Shigar</option><option>Ghanche</option></select>
+   <span class="stitch-district-status" id="studioDistrictStatus">All 10 districts served</span>
+   <button type="button" class="stitch-queue-button" id="studioQueueToggle" aria-expanded="false">Queue <span data-cart-count>0</span><b>↗</b></button>
+  </div>
+ </div>
+</div>
 <main class="studio">
 <section class="studio-hero studio-hero-premium">
  <div class="studio-hero-copy">
@@ -544,8 +612,15 @@ input:focus,select:focus,textarea:focus{outline-color:#c6a15b!important}
   <div class="studio-art-stamp">✦<small>CREATE</small></div>
  </div>
 </section>
+<section class="stitch-featured-presets" aria-label="Featured design presets">
+ <div class="stitch-presets-heading"><div><span class="stitch-eyebrow">START WITH A PRESET</span><h2>Popular starting points</h2><p>Choose a ready-made direction, then personalise it in your workspace.</p></div><span class="stitch-presets-note">EDIT EVERY DETAIL</span></div>
+ <div class="stitch-preset-grid">
+  <a class="stitch-preset-card preset-wedding" href="design-studio.html?studio=create&amp;preset=royal-wedding"><span class="preset-art"><i>بسم الله</i><b>ROYAL</b></span><span class="preset-copy"><small>WEDDING COLLECTION</small><strong>Royal Karakoram Gold Foil</strong><em>Elegant invitation · Start designing ↗</em></span></a>
+  <a class="stitch-preset-card preset-business" href="design-studio.html?studio=create&amp;preset=hunza-business"><span class="preset-art"><i>GB</i><b>BUSINESS</b></span><span class="preset-copy"><small>BRAND &amp; BUSINESS</small><strong>Hunza Velvet Matte</strong><em>Premium visiting card · Start designing ↗</em></span></a>
+  <a class="stitch-preset-card preset-cherry" href="design-studio.html?studio=create&amp;preset=skardu-suite"><span class="preset-art"><i>✿</i><b>CHERRY BLOSSOM</b></span><span class="preset-copy"><small>CELEBRATION COLLECTION</small><strong>Skardu Cherry Blossom Suite</strong><em>Soft floral invitation · Start designing ↗</em></span></a>
+ </div>
+</section>
 <section class="stitch-overview-tools" aria-label="Search Design Studio categories"><div class="stitch-search-wrap"><span class="search-mark" aria-hidden="true">⌕</span><input id="studio-category-search" type="search" placeholder="Search the studio: Wedding Cards, Photo Frames, Wall Art, PVC..." autocomplete="off"></div><div class="stitch-trending"><strong>Popular:</strong><button type="button" data-studio-search="Wedding">Wedding</button><button type="button" data-studio-search="Photo Frame">Photo Frames</button><button type="button" data-studio-search="Urdu">Urdu Shayari</button><button type="button" data-studio-search="Student">Student ID</button><button type="button" data-studio-search="Sports">Sports Art</button><button type="button" data-studio-search="">Show all</button></div></section><div class="stitch-section-heading"><div><h2>Explore the Design Studio</h2><p>Choose one of the eight creative departments and open its dedicated workspace.</p></div><span class="count" id="studio-category-count">8 creative departments</span></div>
-<div class="studio-mode-switch" style="margin-top:18px"><a id="openAllDesigns" href="design-collection.html" style="display:flex;flex:1;min-width:220px;align-items:center;gap:14px;padding:16px 18px;border:1px solid #b18a4d;border-radius:13px;background:#fffaf0;color:#234337;text-decoration:none;font:700 13px 'DM Sans',Arial"><span style="font-size:25px">▦</span><span>Explore all designs<small style="display:block;margin-top:4px;color:#78847b;font-size:11px;font-weight:500">Browse 50+ cards, banners, frames, wall art and more</small></span><span style="margin-left:auto;font-size:18px">↗</span></a></div>
 <div class="studio-service-grid" id="studioServiceGrid" aria-label="Design Studio services">
 <a class="studio-service-card" href="design-studio.html?studio=create"><span class="service-icon">✏️</span><strong>Create a design</strong><span>Design it yourself</span><small>Choose a card type, enter text, colours and background, and preview it live.</small><b>Open workspace ↗</b></a>
 <a class="studio-service-card" href="design-studio.html?studio=upload"><span class="service-icon">📄</span><strong>Upload a ready design</strong><span>Print my own file</span><small>Upload an existing card, banner, photo or PDF and choose print size and copies.</small><b>Open upload page ↗</b></a>
@@ -555,8 +630,19 @@ input:focus,select:focus,textarea:focus{outline-color:#c6a15b!important}
 <a class="studio-service-card" href="design-studio.html?studio=sports"><span class="service-icon">🏆</span><strong>Sports Wall Art</strong><span>Sports legends &amp; action posters</span><small>Football, cricket, polo, ice hockey and motivational sports hardboard prints.</small><b>Explore sports art ↗</b></a>
 <a class="studio-service-card" href="special-wedding.html"><span class="service-icon">💍</span><strong>Special Wedding Cards</strong><span>Couple photo invitations</span><small>Upload bride and groom photos separately and create one personalised wedding card.</small><b>Open wedding cards ↗</b></a>
 <a class="studio-service-card" href="design-studio.html?studio=anything"><span class="service-icon">🖨️</span><strong>Print Anything</strong><span>All other printing needs</span><small>Business stationery, albums, certificates, menus, stickers, calendars, posters and custom print requests.</small><b>Explore printing ↗</b></a>
-<a class="studio-service-card" href="design-studio.html?studio=products"><span class="service-icon">▦</span><strong>Browse All Products</strong><span>Explore the complete product collection</span><small>Browse wedding cards, invitations, photo frames, banners, business cards, PVC cards and GB special designs in one place.</small><b>Explore product collection ↗</b></a>
+
 </div>
+<section class="stitch-print-directory" id="studioPrintDirectory" aria-label="Print product directory">
+ <div class="stitch-directory-heading"><div><span class="stitch-eyebrow">PRINT DIRECTORY</span><h2>Explore products by category</h2><p>All product collections stay inside Design Studio.</p></div><a href="design-studio.html?studio=products" class="stitch-directory-all">Browse all products ↗</a></div>
+ <div class="stitch-directory-chips">
+  <a href="design-studio.html?studio=products&amp;category=Wedding%20%26%20Invitation%20Cards">Wedding &amp; Invitation Cards <span>↗</span></a>
+  <a href="design-studio.html?studio=products&amp;category=Banners%20%26%20Flex">Banners &amp; Flex <span>↗</span></a>
+  <a href="design-studio.html?studio=products&amp;category=Photo%20Frames">Photo Frames <span>↗</span></a>
+  <a href="design-studio.html?studio=products&amp;category=Business%20Cards">Business Cards <span>↗</span></a>
+  <a href="design-studio.html?studio=products&amp;category=Wall%20Art">Wall Art <span>↗</span></a>
+  <a href="design-studio.html?studio=products&amp;category=Flyers%20%26%20Posters">Flyers &amp; Posters <span>↗</span></a>
+ </div>
+</section>
 <div class="studio-mode-switch" aria-hidden="true" style="display:none"><button type="button" class="active" id="modeCreate">Create</button><button type="button" id="modeUpload">Upload</button><button type="button" id="modePhotoFrame">Photo frame</button><button type="button" id="modeBulk">Bulk</button><button type="button" id="modeWallArt">Wall art</button><button type="button" id="modeSportsWallArt">Sports</button><button type="button" id="modeSpecialWedding">Wedding</button><button type="button" id="modePrintAnything">Print anything</button></div>
 <section class="studio-subpage-head" id="studioSubpageHead"><a href="design-studio.html">← Back to Design Studio</a><h2 id="studioSubpageTitle">Design Studio</h2><p id="studioSubpageDescription">Choose your options and create your print.</p></section>
 <section class="embedded-print-panel" id="studioProductsPanel" aria-label="Complete products collection"><iframe id="studioProductsFrame" title="Gilgit-Baltistan Printing Hub product collection" loading="lazy"></iframe></section>
@@ -611,8 +697,13 @@ input:focus,select:focus,textarea:focus{outline-color:#c6a15b!important}
  <div class="gbph-3d-controls"><button type="button" id="gbph3dFront" class="active">Front view</button><button type="button" id="gbph3dSide">Side view</button><button type="button" id="gbph3dReset">Reset rotation</button></div>
  <label class="gbph-3d-zoom">Zoom <input id="gbph3dZoom" type="range" min="3.2" max="7.5" step=".1" value="4.7"><span id="gbph3dZoomValue">4.7×</span></label>
 </section>
-<p class="upload-print-tip">Your photo and frame choices will be saved in this browser's demo cart only. Secure upload and order sending will be connected with the backend later.</p><div class="studio-actions"><button class="btn gold" type="submit">Add photo frame to cart →</button></div><p class="studio-status" id="photoFrameStatus" role="status"></p></form></section><section class="stitch-live-heading"><div><span class="eyebrow">Create · Personalise · Preview</span><h2>Live Design Workspace</h2><p>Make your design and see your changes before preparing a print request.</p></div></section>
-<div class="studio-layout" id="createDesignWorkspace">
+<p class="upload-print-tip">Your photo and frame choices will be saved in this browser's demo cart only. Secure upload and order sending will be connected with the backend later.</p><div class="studio-actions"><button class="btn gold" type="submit">Add photo frame to cart →</button></div><p class="studio-status" id="photoFrameStatus" role="status"></p></form></section><section class="stitch-live-heading"><div><span class="eyebrow">CREATE · PERSONALISE · PREVIEW</span><h2>Live Design Workspace</h2><p>Three clear steps: customise your design, inspect the live preview and review print specifications.</p></div><span class="stitch-workspace-live">● LIVE WORKSPACE</span></section>
+<div class="studio-workspace-tabs" role="tablist" aria-label="Workspace sections">
+ <button type="button" class="active" data-workspace-tab="customize" role="tab" aria-selected="true">01 · Customize</button>
+ <button type="button" data-workspace-tab="preview" role="tab" aria-selected="false">02 · Preview</button>
+ <button type="button" data-workspace-tab="specs" role="tab" aria-selected="false">03 · Specs</button>
+</div>
+<div class="studio-layout" id="createDesignWorkspace" data-mobile-view="customize">
 <section class="studio-panel"><h2>Build your design</h2><p class="studio-help">Start by choosing what you want to create.</p>
 <label class="wide" style="font-size:12px;font-weight:800;color:#375448">Sab se pehle batayein, aap kis qisam ka card/design banana chahte hain?
 <select id="designCategory" style="margin-top:8px;width:100%;padding:13px;border:1px solid #dfe7df;border-radius:10px;background:#fff;font:14px 'DM Sans',Arial;color:#234337">
@@ -634,7 +725,27 @@ input:focus,select:focus,textarea:focus{outline-color:#c6a15b!important}
 <div class="artboard" id="artboard"><span class="art-kicker" id="pKicker">GILGIT-BALTISTAN · YOUR BRAND</span><div class="art-mark" id="pMark">✦</div><h3 class="art-title" id="pName">Your Name</h3><p class="art-subtitle" id="pRole">Your title or occasion</p><p class="art-details" id="pDetails">Phone · Email<br>Address / venue</p><p class="art-details" id="pMessage"></p><span class="art-footer" id="pFooter">MADE WITH CARE · GB PRINTING HUB</span></div>
 <p class="preview-note">Your selected format and details appear here. Try changing the design type or colour to explore different looks.</p>
 </section>
+<aside class="studio-panel studio-specs-panel" id="studioSpecsPanel">
+ <div class="studio-specs-top"><span class="stitch-eyebrow">PRINT SPECIFICATIONS</span><span class="studio-specs-icon">✦</span></div>
+ <h2>Your print brief</h2><p class="studio-help">A quick summary of the options you are preparing.</p>
+ <div class="studio-spec-row"><span>Selected format</span><strong id="studioSpecsDesignType">Student ID Card</strong></div>
+ <div class="studio-spec-row"><span>Quantity</span><strong id="studioSpecsQuantity">100 copies</strong></div>
+ <div class="studio-spec-row"><span>District</span><strong id="studioSpecsDistrict">Gilgit</strong></div>
+ <div class="studio-spec-row"><span>Preview</span><strong>Live · Updates as you edit</strong></div>
+ <div class="studio-spec-divider"></div>
+ <h3>How it works</h3>
+ <ol class="studio-spec-steps"><li><b>01</b><span>Choose a format and add your details.</span></li><li><b>02</b><span>Review your live design preview.</span></li><li><b>03</b><span>Add it to your queue for confirmation.</span></li></ol>
+ <p class="studio-spec-foot">Final print size, material and price are confirmed by our team before production.</p>
+</aside>
 </div></main>
+<aside class="stitch-queue-drawer" id="studioQueueDrawer" aria-hidden="true">
+ <button type="button" class="stitch-queue-backdrop" id="studioQueueBackdrop" aria-label="Close queue"></button>
+ <section class="stitch-queue-sheet" role="dialog" aria-modal="true" aria-labelledby="studioQueueTitle">
+  <div class="stitch-queue-head"><div><span class="stitch-eyebrow">YOUR PRINT QUEUE</span><h2 id="studioQueueTitle">Ready when you are.</h2><p id="studioQueueSummary">Your selected print requests will appear here.</p></div><button type="button" id="studioQueueClose" aria-label="Close queue">×</button></div>
+  <div class="stitch-queue-items" id="studioQueueItems"><p class="stitch-queue-empty">Your queue is empty. Choose a Design Studio category to get started.</p></div>
+  <div class="stitch-queue-footer"><span><strong id="studioQueueTotal">0</strong> items in your queue</span><a href="cart.html">Review full cart →</a></div>
+ </section>
+</aside>
 <footer><div class="bottom"><span>© <span id="year"></span> GB Printing Hub</span><span><a href="products.html">Explore designs</a> · <a href="policies.html">Policies</a></span></div></footer>
 <script src="script.js"></script>
 <script>
@@ -1280,4 +1391,32 @@ const animate=()=>{requestAnimationFrame(animate);group.rotation.x+=(targetX-gro
 </style>
 
 <script id="gbph-stitch-category-search">(()=>{const input=document.getElementById('studio-category-search');if(!input)return;const cards=[...document.querySelectorAll('#studioServiceGrid .studio-service-card')],count=document.getElementById('studio-category-count');const run=q=>{const term=(q||'').trim().toLowerCase();let shown=0;cards.forEach(card=>{const match=!term||card.textContent.toLowerCase().includes(term);card.hidden=!match;if(match)shown++;});if(count)count.textContent=shown+' '+(shown===1?'matching department':'matching departments');};input.addEventListener('input',()=>run(input.value));document.querySelectorAll('[data-studio-search]').forEach(btn=>btn.addEventListener('click',()=>{input.value=btn.dataset.studioSearch||'';run(input.value);}));})();</script>
+<script id="gbph-stitch-dashboard-behaviour">
+(()=>{
+ const $=id=>document.getElementById(id);
+ const district=$('studioDistrictSelect'),districtStatus=$('studioDistrictStatus'),specDistrict=$('studioSpecsDistrict');
+ if(district){
+  try{const saved=localStorage.getItem('gbph_district');if(saved&&[...district.options].some(o=>o.value===saved||o.text===saved))district.value=saved;}catch(e){}
+  const syncDistrict=()=>{const value=district.value; if(districtStatus)districtStatus.textContent='Serving: '+value;if(specDistrict)specDistrict.textContent=value;try{localStorage.setItem('gbph_district',value)}catch(e){}};
+  district.addEventListener('change',syncDistrict);syncDistrict();
+ }
+ const specsType=$('studioSpecsDesignType'),specsQty=$('studioSpecsQuantity'),category=$('designCategory'),fields=$('dynamicFields');
+ const syncSpecs=()=>{if(specsType&&category)specsType.textContent=category.options[category.selectedIndex]?.text||'Custom design';if(specsQty){const q=$('dQty');specsQty.textContent=(q&&q.value?q.value:'100')+' copies';}};
+ if(category){category.addEventListener('change',syncSpecs);if(fields){fields.addEventListener('input',e=>{if(e.target&&e.target.id==='dQty')syncSpecs()});fields.addEventListener('change',syncSpecs)}syncSpecs();}
+ const drawer=$('studioQueueDrawer'),toggle=$('studioQueueToggle'),close=$('studioQueueClose'),backdrop=$('studioQueueBackdrop'),items=$('studioQueueItems'),summary=$('studioQueueSummary'),total=$('studioQueueTotal');
+ const readCart=()=>{try{const value=JSON.parse(localStorage.getItem('gbph_cart')||'[]');return Array.isArray(value)?value:[]}catch(e){return[]}};
+ const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const renderQueue=()=>{const cart=readCart(),count=cart.reduce((sum,item)=>sum+Math.max(0,Number(item.qty)||0),0);if(total)total.textContent=count;if(summary)summary.textContent=count?count+' print item(s) ready for review.':'Your selected print requests will appear here.';if(items){items.innerHTML=cart.length?cart.slice(-12).reverse().map(item=>'<div class="stitch-queue-item"><div><strong>'+escapeHtml(item.name||'Print request')+'</strong><small>'+escapeHtml(item.category||'Design Studio')+' · Qty '+escapeHtml(item.qty||1)+'</small></div><b>Rs '+Number(item.price||0).toLocaleString('en-PK')+'</b></div>').join(''):'<p class="stitch-queue-empty">Your queue is empty. Choose a Design Studio category to get started.</p>';}};
+ const open=()=>{if(!drawer)return;renderQueue();drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');toggle?.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';close?.focus()};
+ const shut=()=>{if(!drawer)return;drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');toggle?.setAttribute('aria-expanded','false');document.body.style.overflow='';toggle?.focus()};
+ toggle?.addEventListener('click',open);close?.addEventListener('click',shut);backdrop?.addEventListener('click',shut);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer?.classList.contains('open'))shut()});
+ window.addEventListener('storage',renderQueue);
+ document.querySelectorAll('[data-workspace-tab]').forEach(button=>button.addEventListener('click',()=>{const view=button.dataset.workspaceTab,workspace=$('createDesignWorkspace');if(!workspace)return;workspace.dataset.mobileView=view;document.querySelectorAll('[data-workspace-tab]').forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-selected',active?'true':'false')});}));
+ const params=new URLSearchParams(location.search),preset=params.get('preset');
+ if(preset){const choose=()=>{const select=$('designCategory');if(!select)return;const value=preset==='royal-wedding'?'wedding':preset==='hunza-business'?'business':'birthday';select.value=value;select.dispatchEvent(new Event('change',{bubbles:true}));$('createDesignWorkspace')?.scrollIntoView({behavior:'smooth',block:'start'});};setTimeout(choose,180);}
+ const categoryParam=params.get('category'),productsFrame=$('studioProductsFrame');
+ if(params.get('studio')==='products'&&categoryParam&&productsFrame){productsFrame.src='products.html?embed=studio&category='+encodeURIComponent(categoryParam);}
+})();
+</script>
 </body></html>
