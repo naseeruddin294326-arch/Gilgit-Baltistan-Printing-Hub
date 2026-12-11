@@ -1419,4 +1419,41 @@ const animate=()=>{requestAnimationFrame(animate);group.rotation.x+=(targetX-gro
  if(params.get('studio')==='products'&&categoryParam&&productsFrame){productsFrame.src='products.html?embed=studio&category='+encodeURIComponent(categoryParam);}
 })();
 </script>
-</body></html>
+<script>
+(()=>{const params=new URLSearchParams(location.search);if(params.get('studio')!=='product-order')return;document.body.classList.add('studio-page-mode');const head=document.getElementById('studioSubpageHead');if(!head)return;const product=(()=>{try{return JSON.parse(sessionStorage.getItem('gbph_pending_studio_product')||'null')}catch(e){return null}})();const panels=['studioProductsPanel','createDesignWorkspace','uploadPrintPanel','photoFramePanel','wallArtPanel','printAnythingPanel'];panels.forEach(id=>{const el=document.getElementById(id);if(el){el.classList.remove('active');el.style.display='none'}});const title=document.getElementById('studioSubpageTitle'),desc=document.getElementById('studioSubpageDescription');if(title)title.textContent='Review & customise your design';if(desc)desc.textContent='Your selected product is now in Design Studio. Check the preview, add exact wording and print instructions, then approve it for your cart.';const section=document.createElement('section');section.className='product-order-studio';section.innerHTML=`
+<style>
+.product-order-studio{margin:24px auto 60px;max-width:1180px;background:#fff;border:1px solid #e5e9e3;border-radius:22px;padding:clamp(18px,3vw,34px);box-shadow:0 18px 55px #183d2d10;color:#234337}
+.product-order-studio .po-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:28px;align-items:start}
+.product-order-studio .po-preview{min-height:420px;background:#f4f6f1;border:1px solid #e1e8df;border-radius:17px;display:grid;place-items:center;padding:22px;position:relative}
+.product-order-studio .po-preview img{max-width:100%;max-height:620px;object-fit:contain;display:block}
+.product-order-studio .po-preview-empty{color:#718078;text-align:center;padding:35px}
+.product-order-studio h2{font:700 clamp(23px,3vw,32px) Georgia,serif;margin:0 0 8px;color:#183d30}
+.product-order-studio p{color:#6b7b70;line-height:1.6}
+.product-order-studio .po-field{display:grid;gap:7px;margin:17px 0;color:#315344;font-size:13px;font-weight:700}
+.product-order-studio input,.product-order-studio select,.product-order-studio textarea{width:100%;box-sizing:border-box;border:1px solid #dce5dc;border-radius:10px;padding:12px;background:#fff;color:#203b30;font:14px inherit}
+.product-order-studio textarea{min-height:110px;resize:vertical}
+.product-order-studio .po-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.product-order-studio .po-actions button{border:0;border-radius:10px;padding:13px 18px;font-weight:800;cursor:pointer}
+.product-order-studio .po-approve{background:#174b39;color:white}.product-order-studio .po-back{background:#f0f3ed;color:#315344}
+.product-order-studio .po-tip{font-size:12px;background:#f7f8f3;padding:12px;border-radius:10px}
+@media(max-width:760px){.product-order-studio .po-grid{grid-template-columns:1fr}.product-order-studio .po-preview{min-height:280px}}
+</style>
+<div class="po-grid">
+ <div><h2 id="poProductName">Selected design</h2><p id="poProductCategory"></p><div class="po-preview" id="poPreview"><div class="po-preview-empty">Loading your selected design…</div></div><p class="po-tip">Your original selected design preview is kept with this order. Use the instructions panel to tell us exactly what wording or changes you need.</p></div>
+ <div><h2>Personalise your print</h2><p>Enter the wording and printing details you want. The team can confirm final production details and price.</p>
+ <label class="po-field">Names / title / exact wording<textarea id="poWording" placeholder="Write the exact names, dates, message or wording you want printed…"></textarea></label>
+ <label class="po-field">Design change instructions<textarea id="poChanges" placeholder="Tell us what to change: colours, font style, photo placement, logo, background, etc."></textarea></label>
+ <label class="po-field">Print size<select id="poSize"><option>Standard size — confirm with me</option><option>A4</option><option>A5</option><option>A6</option><option>4 × 6 inch</option><option>5 × 7 inch</option><option>Custom size — add details in instructions</option></select></label>
+ <label class="po-field">Quantity<input id="poQuantity" type="number" min="1" max="10000" value="100"></label>
+ <label class="po-field">Additional notes<textarea id="poNotes" placeholder="Paper / material, finishing, delivery area or anything else…"></textarea></label>
+ <div class="po-actions"><button type="button" class="po-approve" id="poApprove">Approve & add to cart →</button><button type="button" class="po-back" id="poBack">Back to products</button></div><p id="poStatus" role="status"></p>
+ </div>
+</div>`;
+head.insertAdjacentElement('afterend',section);
+const safe=product||{id:'custom-product-'+Date.now(),name:'Selected print design',category:'Print design',price:0,previewImage:''};
+document.getElementById('poProductName').textContent=safe.name;document.getElementById('poProductCategory').textContent=safe.category;
+const preview=document.getElementById('poPreview');if(safe.previewImage){const img=document.createElement('img');img.src=safe.previewImage;img.alt='Selected design preview';preview.replaceChildren(img)}else{preview.innerHTML='<div class="po-preview-empty">Your design is selected. You can describe the required artwork changes in the instructions.</div>'}
+document.getElementById('poBack').addEventListener('click',()=>{location.href='design-studio.html?studio=products'});
+document.getElementById('poApprove').addEventListener('click',()=>{const qty=Math.max(1,Math.min(10000,Number(document.getElementById('poQuantity').value)||1));const details={source:'Design Studio product order',wording:document.getElementById('poWording').value,designChangeInstructions:document.getElementById('poChanges').value,printSize:document.getElementById('poSize').value,quantity:qty,notes:document.getElementById('poNotes').value,originalDesignId:safe.id,originalDesignPreview:safe.previewImage||'',designHTML:safe.designHTML||''};try{const cart=JSON.parse(localStorage.getItem('gbph_cart')||'[]');cart.push({id:'studio-product-'+Date.now(),name:safe.name,category:safe.category,price:Number(safe.price)||0,qty,previewImage:safe.previewImage||'',details});localStorage.setItem('gbph_cart',JSON.stringify(cart));sessionStorage.removeItem('gbph_pending_studio_product');location.href='cart.html'}catch(err){document.getElementById('poStatus').textContent='Browser storage is full. Please use a smaller upload or remove items from your cart.'}});
+})();
+</script></body></html>
