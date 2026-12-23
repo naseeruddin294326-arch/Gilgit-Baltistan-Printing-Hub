@@ -204,28 +204,93 @@ $('[data-add]').forEach(b=>b.addEventListener('click',()=>{const card=b.closest(
 })();
 
 
-/* Orken AI customer assistant — shared across pages that load script.js. */
+/* Orken AI floating customer assistant — shared across pages that load script.js. */
 (()=> {
-  if (document.getElementById('gbph-orken-chat')) return;
+  if (document.getElementById('gbph-orken-widget')) return;
+
+  const widget = document.createElement('div');
+  widget.id = 'gbph-orken-widget';
+  Object.assign(widget.style, {
+    position: 'fixed',
+    right: '22px',
+    bottom: '22px',
+    zIndex: '999999',
+    fontFamily: 'inherit'
+  });
+
+  const panel = document.createElement('div');
+  panel.id = 'gbph-orken-panel';
+  Object.assign(panel.style, {
+    display: 'none',
+    position: 'absolute',
+    right: '0',
+    bottom: '82px',
+    width: '390px',
+    height: 'min(650px, calc(100dvh - 125px))',
+    maxWidth: 'calc(100vw - 32px)',
+    borderRadius: '20px',
+    overflow: 'hidden',
+    background: '#fff',
+    boxShadow: '0 12px 42px rgba(0,0,0,.24)',
+    border: '1px solid rgba(15,76,55,.16)'
+  });
+
   const frame = document.createElement('iframe');
-  frame.id = 'gbph-orken-chat';
   frame.src = 'https://orken-ai.vercel.app/';
   frame.title = 'Orken AI Assistant';
   frame.allow = 'microphone';
   frame.loading = 'lazy';
   Object.assign(frame.style, {
-    position: 'fixed',
-    right: '20px',
-    bottom: '20px',
-    width: '390px',
-    height: '650px',
-    maxWidth: 'calc(100vw - 32px)',
-    maxHeight: 'calc(100dvh - 40px)',
-    border: 'none',
-    borderRadius: '20px',
-    zIndex: '999999',
-    boxShadow: '0 10px 35px rgba(0,0,0,0.2)',
+    display: 'block',
+    width: '100%',
+    height: '100%',
+    border: '0',
     background: '#fff'
   });
-  document.body.appendChild(frame);
+  panel.appendChild(frame);
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.setAttribute('aria-label', 'Open Orken AI chat');
+  button.setAttribute('aria-expanded', 'false');
+  button.innerHTML = '<svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg>';
+  Object.assign(button.style, {
+    width: '62px',
+    height: '62px',
+    border: '2px solid #d6b66b',
+    borderRadius: '50%',
+    background: '#07543d',
+    color: '#fff',
+    display: 'grid',
+    placeItems: 'center',
+    cursor: 'pointer',
+    boxShadow: '0 6px 22px rgba(0,0,0,.24)',
+    transition: 'transform .2s ease, background .2s ease'
+  });
+
+  const closePanel = () => {
+    panel.style.display = 'none';
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-label', 'Open Orken AI chat');
+    button.innerHTML = '<svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg>';
+  };
+  button.addEventListener('click', () => {
+    const isOpen = panel.style.display !== 'none';
+    if (isOpen) {
+      closePanel();
+    } else {
+      panel.style.display = 'block';
+      button.setAttribute('aria-expanded', 'true');
+      button.setAttribute('aria-label', 'Close Orken AI chat');
+      button.innerHTML = '<svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg>';
+    }
+  });
+
+  widget.appendChild(panel);
+  widget.appendChild(button);
+  document.body.appendChild(widget);
+
+  const mobileStyle = document.createElement('style');
+  mobileStyle.textContent = '@media (max-width: 520px) { #gbph-orken-widget { right: 14px !important; bottom: 14px !important; } #gbph-orken-panel { width: calc(100vw - 28px) !important; height: min( min(620px, calc(100dvh - 105px)), 78dvh) !important; bottom: 76px !important; } #gbph-orken-widget > button { width: 58px !important; height: 58px !important; } }';
+  document.head.appendChild(mobileStyle);
 })();
