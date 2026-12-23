@@ -202,3 +202,30 @@ $('[data-add]').forEach(b=>b.addEventListener('click',()=>{const card=b.closest(
  function scan(root){if(!root||root.nodeType!==1&&root!==document)return;root.querySelectorAll?.(selector).forEach(n=>{if(!n.parentElement?.closest(selector))addOrderTrigger(n)});if(root.matches?.(selector)&&!root.parentElement?.closest(selector))addOrderTrigger(root)}
  scan(document);new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n)}))).observe(document.body,{childList:true,subtree:true});
 })();
+
+
+/* Orken AI customer assistant — shared across pages that load script.js. */
+(()=> {
+  if (document.getElementById('gbph-orken-chat')) return;
+  const frame = document.createElement('iframe');
+  frame.id = 'gbph-orken-chat';
+  frame.src = 'https://orken-ai.vercel.app/';
+  frame.title = 'Orken AI Assistant';
+  frame.allow = 'microphone';
+  frame.loading = 'lazy';
+  Object.assign(frame.style, {
+    position: 'fixed',
+    right: '20px',
+    bottom: '20px',
+    width: '390px',
+    height: '650px',
+    maxWidth: 'calc(100vw - 32px)',
+    maxHeight: 'calc(100dvh - 40px)',
+    border: 'none',
+    borderRadius: '20px',
+    zIndex: '999999',
+    boxShadow: '0 10px 35px rgba(0,0,0,0.2)',
+    background: '#fff'
+  });
+  document.body.appendChild(frame);
+})();
