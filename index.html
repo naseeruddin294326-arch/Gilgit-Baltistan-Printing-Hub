@@ -1269,6 +1269,97 @@ body[data-card-type="shop"] .design-thumb:after{content:"GENERAL STORE · GILGIT
   .home-frame-gallery .home-frame-option strong{font-size:9px!important}
 }
 
+
+/* REFERENCE-INSPIRED HOMEPAGE UI — layout and styling only; original copy and features stay intact */
+body>header{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:clamp(10px,1.35vw,20px);
+  padding:12px clamp(16px,4.2vw,64px);min-height:76px;background:#103b32;
+  border-bottom:1px solid rgba(226,199,127,.28);box-shadow:0 10px 28px rgba(8,35,29,.18);
+}
+body>header .brand{gap:10px;flex:0 0 auto}
+body>header .logo{width:39px;height:39px;border:1px solid #c8a96a;background:#17483c;color:#f4dfaa}
+body>header .brand strong{font-size:14px;color:#fff;letter-spacing:.01em}
+body>header .brand span{font:600 15px 'Playfair Display',Georgia,serif;color:#e0c17d}
+body>header .brand small{color:#d0ddd4;font-size:8px;letter-spacing:.08em}
+body>header .nav{display:flex;align-items:center;justify-content:center;gap:clamp(2px,.55vw,9px);margin-left:auto}
+body>header .nav a{color:#e8eee9;padding:10px 10px;border-radius:4px;font-size:10px;white-space:nowrap}
+body>header .nav a:hover,body>header .nav a.active{background:#e2c77f!important;color:#173b31!important;box-shadow:none}
+body>header>.pill{flex:0 0 auto;background:#e2c77f;color:#173b31;border:1px solid #e2c77f;border-radius:4px;padding:11px 15px;font-size:10px}
+body>header>.pill:hover{background:#f0d99e;box-shadow:0 8px 20px #061d1638}
+body>header .header-smart-search{flex:0 1 225px;min-width:155px;border-color:#648276;background:#17483c;border-radius:4px}
+body>header .header-search-icon{color:#e2c77f}
+body>header .header-smart-search input{color:#fff!important}
+body>header .header-smart-search input::placeholder{color:#d0ddd4}
+body>header .header-smart-search>button[type=submit]{background:#e2c77f;color:#173b31;border-radius:3px}
+body>header .header-smart-search .header-search-dropdown{border-radius:6px}
+.fresh-home{background:#f7f8f5}
+.new-hero{position:relative;min-height:480px;padding:24px clamp(18px,5vw,76px) 34px;background:#103b32;overflow:hidden}
+.new-hero:before{background:radial-gradient(ellipse at 82% 18%,rgba(226,199,127,.18),transparent 34%),linear-gradient(115deg,#0b2c25 0%,#16483c 58%,#103b32 100%)}
+.new-hero:after{opacity:.055}
+.new-hero-topline{max-width:1220px;margin:0 auto 8px;color:#d9e5dc;font-size:9px;letter-spacing:.15em}
+.new-hero-topline b{color:#e2c77f}
+.new-hero-layout{width:min(1220px,100%);min-height:390px;margin:0 auto;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(24px,5vw,72px);align-items:center}
+.new-hero-copy{padding:42px 0}
+.new-kicker{color:#e2c77f}
+.new-kicker i{background:#e2c77f}
+.new-hero-copy h1{max-width:620px;color:#fff;font-size:clamp(43px,5.2vw,68px);line-height:1.02;letter-spacing:-.045em}
+.new-hero-copy h1 em{color:#e2c77f}
+.new-lead{max-width:470px;color:#dce7df;font-size:14px;line-height:1.8}
+.new-primary{background:#e2c77f;color:#173b31;border:1px solid #e2c77f;border-radius:4px;box-shadow:0 10px 28px rgba(4,22,17,.22)}
+.new-primary:hover{background:#f0d99e;color:#173b31}
+.new-text-link{color:#fff}
+.new-proof{color:#dce7df}
+.new-proof span{color:#e2c77f}
+.new-proof b{background:#b49a60}
+.new-visual{min-width:0;padding:8px 0}
+.new-carousel{position:relative;padding:14px 18px 12px;border:1px solid rgba(226,199,127,.3);border-radius:12px;background:rgba(5,28,22,.24);box-shadow:0 24px 65px rgba(2,17,13,.22);backdrop-filter:blur(8px)}
+.new-carousel-window{padding:20px 4px 18px}
+.new-carousel .hero-sample{height:245px;border-radius:7px;border:1px solid rgba(255,255,255,.55);box-shadow:0 18px 34px rgba(2,17,13,.3)}
+.new-carousel .hero-sample:hover{transform:translateY(-5px);box-shadow:0 25px 42px rgba(2,17,13,.38)}
+.carousel-controls{color:#f3e5bf}
+.carousel-controls button{border-color:#b99d60;background:#ffffff12;color:#f5e6c1}
+.carousel-controls button:hover{background:#e2c77f;color:#173b31}
+.carousel-hint{color:#d7e3da}
+.new-marquee{background:#16483c;color:#f3e5bf}
+.new-intro,.new-featured,.gb-showcase{background:#fff}
+.new-intro{background:linear-gradient(180deg,#fff,#f8f8f4)}
+.new-featured{background:#f7f8f5}
+#gb-real-design-gallery{background:#fff}
+.gb-order-tile,.gb-feature,.service-steps-grid article{border-radius:8px!important;border-color:#e4e9e3;box-shadow:0 8px 24px rgba(17,58,47,.07)}
+.gb-order-tile:hover,.gb-feature:hover,.service-steps-grid article:hover{border-color:#c5ad70;box-shadow:0 16px 34px rgba(17,58,47,.12)}
+.new-studio-band{background:linear-gradient(115deg,#f3f1e8,#e8eadf)}
+.new-last-call{background:#103b32;color:#fff}
+.new-last-call h2{color:#fff}
+.new-last-call h2 em{color:#e2c77f}
+footer{background:#0b2e27}
+footer .brand strong{color:#fff!important}
+footer .brand span{color:#e2c77f}
+@media(max-width:1050px){
+ body>header{gap:8px;padding-inline:16px}
+ body>header .nav{gap:0}
+ body>header .nav a{padding:9px 7px;font-size:9px}
+ body>header .header-smart-search{flex-basis:175px;min-width:135px}
+}
+@media(max-width:760px){
+ body>header{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px}
+ body>header .brand{margin-right:auto}
+ body>header .menu{color:#f3e5bf}
+ body>header>.pill{margin-left:0}
+ body>header .nav{order:5;width:100%;margin:0;align-items:stretch;padding:7px 0}
+ body>header .nav a{width:100%;font-size:12px}
+ body>header .header-smart-search{order:6;flex:1 0 100%;min-width:0}
+ .new-hero{padding:18px 17px 30px}
+ .new-hero-topline{font-size:7px;letter-spacing:.08em;gap:10px}
+ .new-hero-layout{grid-template-columns:1fr;gap:12px;min-height:0}
+ .new-hero-copy{padding:35px 0 10px}
+ .new-hero-copy h1{font-size:clamp(42px,12vw,62px)}
+ .new-lead{font-size:13px}
+ .new-visual{padding:8px 0}
+ .new-carousel{padding:10px 9px}
+ .new-carousel-window{padding:18px 4px}
+ .new-carousel .hero-sample{height:218px}
+}
+@media(prefers-reduced-motion:reduce){.new-carousel .hero-sample{transition:none!important}}
 </style></head><body><header><a class="brand" href="index.html"><div class="logo">🏔️</div><div><strong>Gilgit Baltistan</strong><span>Printing Hub</span><small>Print Your Ideas, Celebrate Life</small></div></a><button class="menu" id="menu" aria-label="Open navigation">☰</button><nav class="nav" id="nav"><a data-nav href="index.html">Home</a><a data-nav href="cards.html">Cards</a><a data-nav href="design-studio.html">Design Studio</a><a data-nav href="about.html">About</a><a data-nav href="contact.html">Contact</a></nav><a class="pill" href="cart.html">Cart (<span data-cart-count>0</span>)</a><form class="header-smart-search" id="homeSmartSearch" role="search" autocomplete="off">
  <span class="header-search-icon" aria-hidden="true">⌕</span>
  <input id="homeSearchInput" type="search" placeholder="Search designs &amp; categories..." aria-label="Search cards and printing designs" aria-controls="homeSearchSuggestions">
